@@ -65,7 +65,7 @@ function Hero() {
             </p>
 
             <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <a href="#projects" className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md bg-[var(--ink)] px-4 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-90">
+              <a href="#projects" style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }} className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-90">
                 <span>View Projects</span>
                 <ArrowDownRight size={16} aria-hidden="true" />
               </a>
@@ -99,7 +99,7 @@ function Hero() {
                 src={avatarSrc}
                 alt={`${profile.name} portfolio illustration`}
                 onError={() => setAvatarSrc(heroImage)}
-                className="avatar-frame h-full w-full object-cover"
+                className="avatar-frame h-full w-full object-cover object-center"
               />
             </div>
           </div>
