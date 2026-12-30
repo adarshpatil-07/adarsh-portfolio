@@ -1,7 +1,7 @@
 /* Hallmark · foundation · editorial developer portfolio · warm paper / pitch black */
 /* Critique: preserve the reference's compact, token-driven visual system without adding page-specific sections. */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -152,6 +152,39 @@ img {
 .font-mono-meta {
   font-family: var(--font-mono);
   font-feature-settings: 'tnum' 1;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  letter-spacing: -0.015em;
+}
+
+.hero-eyebrow {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.hl-ink {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color .2s ease;
+}
+
+.hl-ink:hover { text-decoration-color: var(--ink); }
+
+.hl-mark {
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-muted);
+  color: var(--ink);
+  font-weight: 500;
 }
 
 h1,

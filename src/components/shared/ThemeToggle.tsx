@@ -4,7 +4,7 @@ import { Moon, Sun } from 'lucide-react'
 
 function ThemeToggle() {
   const [isDark, setIsDark] = useState(() => {
-    const savedTheme = localStorage.getItem('theme')
+    const savedTheme = localStorage.getItem('ap_theme_v2')
 
     if (savedTheme) return savedTheme === 'dark'
 
@@ -13,7 +13,7 @@ function ThemeToggle() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark)
-    localStorage.setItem('theme', isDark ? 'dark' : 'light')
+    localStorage.setItem('ap_theme_v2', isDark ? 'dark' : 'light')
   }, [isDark])
 
   return (

@@ -149,7 +149,7 @@ function Navbar() {
           >
             <Search size={16} className="text-[var(--ink-muted)]" aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="font-mono-meta hidden rounded border border-[var(--border)] bg-[var(--bg-muted)] px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)] lg:inline">⌘K</kbd>
+            <kbd className="font-mono-meta hidden rounded border border-[var(--border)] bg-[var(--bg-muted)] px-1.5 py-0.5 text-[11px] text-[var(--ink-muted)] sm:inline">⌘K</kbd>
           </button>
 
           <ThemeToggle />
