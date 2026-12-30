@@ -133,7 +133,7 @@ export const portfolio: PortfolioData = {
     availability: "Available for internships & OSS",
     roleLine: "Computer Engineering Undergrad · Full-Stack Developer · AI / ML Systems",
 heroTagline:
-  "Building full-stack products and AI tools—from FastAPI backends and React interfaces to RAG pipelines and autonomous agents. Learning in public through open source.",
+  "Building full-stack products and AI tools,from FastAPI backends and React interfaces to RAG pipelines and autonomous agents. Learning in public through open source.",
     aboutHeading: "Turning ideas into shippable software.",
     aboutBio:
       "I’m Adarsh, a full-stack developer who builds AI-powered products—from FastAPI backends and React interfaces to RAG pipelines on top of LLMs. I like shipping things people can actually use, and I contribute to open source to learn in public.",
