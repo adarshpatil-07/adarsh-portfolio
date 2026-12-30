@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import {
   ArrowDownRight,
@@ -104,6 +105,7 @@ function Hero() {
                       : 'scale-100 opacity-100'
                   }`}
                 />
+
                 <img
                   src={heroAltImage}
                   alt={`${profile.name} portrait — After-hours side`}
@@ -169,6 +171,7 @@ function Hero() {
               <path d="M30 8 C 20 12, 12 16, 4 22" />
               <path d="M11 23 L 3 23 L 6 15" />
             </svg>
+
             <span className="font-hand text-[20px] font-medium leading-none -rotate-3 whitespace-nowrap">
               {hint}
             </span>
@@ -208,7 +211,11 @@ function Hero() {
         <div className="mb-5 flex flex-wrap items-center gap-2.5">
           <a
             href="#projects"
-            className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md bg-[var(--ink)] px-4 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
+            className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-90"
+            style={{
+              backgroundColor: 'var(--ink)',
+              color: 'var(--bg)',
+            }}
           >
             <span>View projects</span>
             <ArrowDownRight size={16} aria-hidden="true" />
@@ -235,6 +242,7 @@ function Hero() {
             ) : (
               <Copy size={14} aria-hidden="true" />
             )}
+
             <span className="truncate">
               {copied ? 'Copied' : profile.email}
             </span>
