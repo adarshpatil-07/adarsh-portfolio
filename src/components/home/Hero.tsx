@@ -51,30 +51,59 @@ function Hero() {
                 <span className="h-2 w-2 rounded-full bg-[var(--emerald)]" aria-hidden="true" />
                 {profile.availability}
               </span>
-              <span className="font-mono-meta text-xs text-[var(--ink-muted)]">{profile.location} · {profile.cohort}</span>
+              <span className="font-mono-meta text-xs text-[var(--ink-muted)]">
+                {profile.location} · {profile.cohort}
+              </span>
             </div>
 
-            <h1 id="hero-heading" className="mb-3 font-display text-4xl font-bold leading-[1.06] tracking-tight text-[var(--ink)] sm:text-5xl">
-              {profile.name}
-            </h1>
-            <p className="mb-3 text-[15px] font-medium text-[var(--accent)] sm:text-base">
-              {profile.roleLine}
-            </p>
-            <p className="mb-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
-              {profile.heroTagline}
-            </p>
+            <div className="flex flex-col gap-4">
+              <h1
+                id="hero-heading"
+                className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[var(--ink)] sm:text-5xl"
+              >
+                {profile.name}
+              </h1>
 
-            <div className="mb-5 flex flex-wrap items-center gap-2.5">
-              <a href="#projects" style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }} className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-90">
+              <p className="text-[15px] font-medium text-[var(--accent)] sm:text-base">
+                {profile.roleLine}
+              </p>
+
+              <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)]">
+                {profile.heroTagline}
+              </p>
+            </div>
+
+            <div className="mb-5 mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href="#projects"
+                style={{ backgroundColor: 'var(--ink)', color: 'var(--bg)' }}
+                className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md px-4 text-sm font-medium transition-opacity hover:opacity-90"
+              >
                 <span>View Projects</span>
                 <ArrowDownRight size={16} aria-hidden="true" />
               </a>
-              <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--ink)] transition-opacity hover:opacity-90">
+
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 text-sm font-medium text-[var(--ink)] transition-opacity hover:opacity-90"
+              >
                 <FileText size={16} aria-hidden="true" />
                 <span>Resume PDF</span>
               </a>
-              <button type="button" onClick={copyEmail} className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--border)] px-3.5 text-sm font-medium text-[var(--ink-secondary)] transition-opacity hover:opacity-90" aria-label="Copy email address">
-                {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="focus-ring inline-flex h-10 items-center gap-1.5 rounded-md border border-[var(--border)] px-3.5 text-sm font-medium text-[var(--ink-secondary)] transition-opacity hover:opacity-90"
+                aria-label="Copy email address"
+              >
+                {copied ? (
+                  <Check size={14} aria-hidden="true" />
+                ) : (
+                  <Copy size={14} aria-hidden="true" />
+                )}
                 <span>{copied ? 'Copied' : profile.email}</span>
               </button>
             </div>
@@ -84,7 +113,13 @@ function Hero() {
                 const Icon = socialIconMap[icon]
 
                 return (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="focus-ring inline-flex items-center gap-1.5 rounded text-[var(--ink-secondary)] hover:underline">
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="focus-ring inline-flex items-center gap-1.5 rounded text-[var(--ink-secondary)] hover:underline"
+                  >
                     <Icon size={16} aria-hidden="true" />
                     {label}
                   </a>

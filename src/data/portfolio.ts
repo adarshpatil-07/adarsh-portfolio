@@ -384,12 +384,6 @@ export const portfolio: PortfolioData = {
       tone: "accent",
     },
     {
-      title: "Hackathons & Agentic Arena",
-      subtitle: "Team Skynet — Agentic Arena, Technex’26 (INFRA-01) building SelfHeal Agent.",
-      period: "3+ events",
-      tone: "emerald",
-    },
-    {
       title: "Ongoing Exploration",
       subtitle:
         "AI agents, LangChain/LangGraph, full-stack systems, open source & computer architecture.",
