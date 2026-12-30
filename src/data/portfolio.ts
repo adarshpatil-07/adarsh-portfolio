@@ -1,9 +1,6 @@
 // src/data/portfolio.ts
 // Edit any entry here to update your site without touching UI components.
 
-
-
-
 export type ProjectCategory = "AI / ML" | "GenAI" | "Full Stack" | "Frontend" | "Other";
 export type ProjectStatus = "Live" | "Pinned" | "Completed" | "Archived";
 
