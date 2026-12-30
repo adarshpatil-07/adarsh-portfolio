@@ -1,7 +1,7 @@
 /* Hallmark · foundation · editorial developer portfolio · warm paper / pitch black */
 /* Critique: preserve the reference's compact, token-driven visual system without adding page-specific sections. */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 
 :root {
@@ -211,6 +211,50 @@ h4 {
   border-top: 1px solid var(--border);
 }
 
+.yinyang-btn {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .22);
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, border-color .2s ease;
+}
+
+html.dark .yinyang-btn {
+  border-color: #3b3b3b;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .75);
+}
+
+.yinyang-btn:hover {
+  box-shadow: 0 6px 18px rgba(29, 78, 216, .35);
+  border-color: var(--accent);
+}
+
+.yinyang-btn-active .yinyang-svg {
+  transform: rotate(180deg);
+}
+
+.yinyang-svg {
+  transition: transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.avatar-img-layer {
+  transition: opacity .4s ease, transform .45s ease;
+}
+
+.hand-note {
+  color: rgba(29, 78, 216, .72);
+  font-family: 'Caveat', cursive;
+  letter-spacing: .01em;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+html.dark .hand-note {
+  color: rgba(96, 165, 250, .78);
+}
+
 .hairline-b {
   border-bottom: 1px solid var(--border);
 }
@@ -275,6 +319,11 @@ h4 {
   transform: translateX(-50%);
   transition: transform 0.25s ease;
 }
+
+.project-image-fallback { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; background: radial-gradient(circle at 20% 20%, var(--accent-soft), transparent 55%), var(--bg-muted); color: var(--ink-secondary); text-align: center; font-family: var(--font-display); font-size: .95rem; font-weight: 600; }
+.project-image-fallback small { color: var(--ink-muted); font-family: var(--font-mono); font-size: .65rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+.project-link-icon { display: inline-flex; height: 2rem; width: 2rem; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: .5rem; color: var(--ink-secondary); transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+.project-link-icon:hover { border-color: var(--border-strong); background: var(--bg-muted); color: var(--ink); transform: translateY(-1px); }
 
 .group:hover .para-shot-frame {
   transform: translateX(-50%) translateY(-3px);

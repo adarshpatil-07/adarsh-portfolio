@@ -11,7 +11,7 @@ type ContributionDay = {
 }
 
 type GitHubData = {
-  followers: number
+  mergedPullRequests: number
   publicRepos: number
   totalContributions: number
   weeks: Array<{ contributionDays: ContributionDay[] }>
@@ -73,7 +73,7 @@ function GitHubActivity() {
     { value: metricValue(data?.totalContributions), label: 'Contribs (1 yr)' },
     { value: metricValue(data ? `${streaks.longest}d` : undefined), label: 'Longest streak' },
     { value: metricValue(data?.publicRepos), label: 'Public repos' },
-    { value: metricValue(data?.followers), label: 'Followers', highlight: true },
+    { value: metricValue(data?.mergedPullRequests), label: 'Merged PRs', highlight: true },
   ]
 
   return (

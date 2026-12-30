@@ -21,7 +21,6 @@ let cache: CachedGitHubResponse | null = null
 const query = `
   query($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
-      followers(first: 1) { totalCount }
       repositories(first: 1, privacy: PUBLIC) { totalCount }
       contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
@@ -36,6 +35,9 @@ const query = `
           }
         }
       }
+    }
+    mergedPullRequests: search(query: "is:pr is:merged author:adarshpatil-07", type: ISSUE, first: 1) {
+      issueCount
     }
   }
 `
@@ -81,7 +83,6 @@ export default async function handler(req: GitHubRequest, res: GitHubResponse) {
     }
 
     const user = payload.data.user as {
-      followers: { totalCount: number }
       repositories: { totalCount: number }
       contributionsCollection: {
         contributionCalendar: {
@@ -91,8 +92,9 @@ export default async function handler(req: GitHubRequest, res: GitHubResponse) {
       }
     }
     const calendar = user.contributionsCollection.contributionCalendar
+    const mergedPullRequests = (payload.data as { mergedPullRequests: { issueCount: number } }).mergedPullRequests
     const data = {
-      followers: user.followers.totalCount,
+      mergedPullRequests: mergedPullRequests.issueCount,
       publicRepos: user.repositories.totalCount,
       totalContributions: calendar.totalContributions,
       weeks: calendar.weeks,

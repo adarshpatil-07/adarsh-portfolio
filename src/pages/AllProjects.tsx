@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowUpRight, ExternalLink, GitBranch, X } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Globe2, GitBranch, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { portfolio, type Project } from '../data/portfolio'
+import selfHealPreview from '../components/projects/selfheal-agent.png'
+
+function getProjectImage(project: Project) {
+  return project.id === 'selfheal-agent' ? selfHealPreview : project.image
+}
+
+function GitHubIcon() {
+  return <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.64 0 8.13c0 3.59 2.29 6.63 5.47 7.7.4.08.55-.18.55-.39 0-.19-.01-.83-.01-1.51-2.01.45-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.15-.28-.16-.68-.56-.01-.57.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.1-1.78-.21-3.64-.91-3.64-4.02 0-.89.31-1.62.82-2.19-.08-.2-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.4 7.4 0 0 1 8 3.83c.68 0 1.36.09 2 .28 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.96.08 2.16.51.57.82 1.3.82 2.19 0 3.12-1.87 3.81-3.65 4.02.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.47.55.39A8.01 8.01 0 0 0 16 8.13C16 3.64 12.42 0 8 0Z" /></svg>
+}
 
 function AllProjects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
@@ -45,7 +54,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         onOpen()
       }
     }}>
-      {project.image && <div className="mb-4 aspect-video overflow-hidden rounded-lg border border-[var(--border)]"><img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover" onError={(event) => { event.currentTarget.style.display = 'none' }} /></div>}
+      <div className="mb-4 aspect-video overflow-hidden rounded-lg border border-[var(--border)]">{getProjectImage(project) ? <img src={getProjectImage(project) as string} alt={`${project.title} preview`} className="h-full w-full object-cover" /> : <div className="project-image-fallback"><span>{project.title}</span><small>Project preview</small></div>}</div>
       <div className="mb-1.5 flex items-start justify-between gap-2">
         <h2 className="font-display text-lg font-bold leading-tight text-[var(--ink)]">{project.title}</h2>
         <span className="shrink-0 font-mono-meta text-xs text-[var(--ink-muted)]">#{project.num}</span>
@@ -57,7 +66,10 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       <p className="mb-4 flex-1 text-sm leading-relaxed text-[var(--ink-secondary)]">{project.tagline}</p>
       <div className="flex items-end justify-between gap-3 border-t border-[var(--border)] pt-3">
         <div className="flex flex-wrap gap-1.5">{project.stack.map((technology) => <span key={technology} className="surface-muted rounded px-2 py-0.5 font-mono-meta text-xs text-[var(--ink-muted)]">{technology}</span>)}</div>
-        <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[var(--ink-muted)] group-hover:underline">View Project <ArrowUpRight size={14} aria-hidden="true" /></span>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="project-link-icon focus-ring" aria-label={`Open ${project.title} on GitHub`} title="View source on GitHub"><GitHubIcon /></a>
+          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="project-link-icon focus-ring" aria-label={`Open live ${project.title} website`} title="Open live website"><Globe2 size={15} aria-hidden="true" /></a>}
+        </div>
       </div>
     </article>
   )

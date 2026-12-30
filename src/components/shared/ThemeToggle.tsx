@@ -20,7 +20,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={() => setIsDark((previous) => !previous)}
-      className="focus-ring flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--ink-secondary)] transition-colors hover:bg-[var(--bg-muted)]"
+      className="focus-ring flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink)] transition-colors hover:bg-[var(--bg-muted)]"
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
       title={`Switch to ${isDark ? 'light' : 'dark'} theme`}
     >

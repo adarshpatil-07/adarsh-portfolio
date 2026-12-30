@@ -1,6 +1,8 @@
 // src/data/portfolio.ts
-// Single source of truth for Adarsh Patil's portfolio.
 // Edit any entry here to update your site without touching UI components.
+
+
+
 
 export type ProjectCategory = "AI / ML" | "GenAI" | "Full Stack" | "Frontend" | "Other";
 export type ProjectStatus = "Live" | "Pinned" | "Completed" | "Archived";
@@ -90,6 +92,7 @@ export interface PortfolioData {
     email: string;
     resumeUrl: string;
     avatarImage: string;
+    avatarAlternateImage: string;
     footerBannerImage: string;
     visitorsCount: string;
     year: number;
@@ -129,8 +132,8 @@ export const portfolio: PortfolioData = {
     cohort: "CSE ’29",
     availability: "Available for internships & OSS",
     roleLine: "Computer Engineering Undergrad · Full-Stack Developer · AI / ML Systems",
-    heroTagline:
-      "Building full-stack products and AI tools—from FastAPI backends and React interfaces to RAG pipelines and autonomous agents. Learning in public through open source.",
+heroTagline:
+  "Building full-stack products and AI tools—from FastAPI backends and React interfaces to RAG pipelines and autonomous agents. Learning in public through open source.",
     aboutHeading: "Turning ideas into shippable software.",
     aboutBio:
       "I’m Adarsh, a full-stack developer who builds AI-powered products—from FastAPI backends and React interfaces to RAG pipelines on top of LLMs. I like shipping things people can actually use, and I contribute to open source to learn in public.",
@@ -142,7 +145,8 @@ export const portfolio: PortfolioData = {
     ],
     email: "adarshpatil.tech07@gmail.com",
     resumeUrl: "https://adarshpatil.runs-on.dev/assets/resume-CMbiZQyw.pdf",
-    avatarImage: "/images/avatar.png",
+    avatarImage: "hero.png",
+    avatarAlternateImage: "hero2.png",
     footerBannerImage: "/images/footer-horizon.png",
     visitorsCount: "1,999",
     year: 2026,

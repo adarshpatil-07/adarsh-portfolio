@@ -113,7 +113,7 @@ function Navbar() {
   })
 
   return (
-    <header className="nav-shell sticky top-0 z-50 w-full">
+    <header className="nav-shell sticky top-0 z-40 w-full">
       <nav className="page-container flex h-14 items-center justify-between gap-4" aria-label="Primary navigation">
         <Link to="/" className="group flex shrink-0 items-center gap-2.5 rounded-md pr-1 focus-ring" onClick={closeMenus} aria-label="Adarsh Patil home">
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[var(--ink)] font-display text-sm font-bold text-[var(--bg)] transition-opacity group-hover:opacity-90">
@@ -169,7 +169,7 @@ function Navbar() {
 
       {mobileOpen && (
         <div id="mobile-navigation" className="hairline-t bg-[var(--bg-elevated)] px-[var(--page-gutter)] py-3 md:hidden">
-          <div className="page-container flex flex-col gap-1 text-base font-medium">
+          <div className="page-container flex flex-col gap-1.5 text-base font-medium">
             {navLinks.map((link) => (
               <button
                 key={link.sectionId}

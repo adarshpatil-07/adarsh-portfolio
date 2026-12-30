@@ -17,17 +17,9 @@ function Home() {
         <GitHubActivity />
         <Projects />
         <OpenSource />
-        <section className="hairline-b scroll-mt-16 py-8">
-          <div className="page-container">
-            <div className="grid grid-cols-1 gap-9 lg:grid-cols-12">
-              <Journey />
-              <div className="space-y-8 lg:col-span-5">
-                <Skills />
-                <Articles />
-              </div>
-            </div>
-          </div>
-        </section>
+        <section className="hairline-b scroll-mt-16 py-8"><div className="page-container"><Journey /></div></section>
+        <section className="hairline-b scroll-mt-16 py-8"><div className="page-container"><Skills /></div></section>
+        <section className="hairline-b scroll-mt-16 py-8"><div className="page-container"><Articles /></div></section>
         <section className="hairline-b scroll-mt-16 py-8">
           <div className="page-container">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
