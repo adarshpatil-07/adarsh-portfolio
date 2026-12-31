@@ -19,7 +19,7 @@ function Footer() {
   return (
     <footer className="page-container mt-4 pb-8">
       {portfolio.profile.footerBannerImage && (
-        <div className="mb-4 h-24 w-full overflow-hidden rounded-lg bg-[var(--bg-muted)] sm:h-32" aria-hidden="true" />
+        <div className="footer-horizon mb-4 h-24 w-full overflow-hidden rounded-lg sm:h-32" aria-hidden="true" />
       )}
       <div className="hairline-t flex flex-col items-center justify-between gap-3 pt-4 font-mono-meta text-xs text-[var(--ink-muted)] sm:flex-row">
         <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 sm:justify-start">

@@ -212,6 +212,18 @@ h4 {
   margin-inline: auto;
 }
 
+.footer-horizon {
+  background-color: var(--bg-muted);
+  background-image: linear-gradient(rgba(247, 246, 242, 0.08), rgba(247, 246, 242, 0.08)), url('/images/footer-horizon.png');
+  background-position: center 56%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+html.dark .footer-horizon {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.28)), url('/images/footer-horizon.png');
+}
+
 .section {
   padding-block: var(--section-space);
 }
