@@ -335,10 +335,11 @@ html.dark .hand-note {
 
 .para-hover-bg {
   position: absolute;
-  inset: 0;
+  inset: 28% 8% 4%;
   z-index: 0;
   opacity: 0;
   transform: scale(1);
+  filter: blur(12px);
   pointer-events: none;
   transition: opacity 0.22s ease-out, transform 0.22s ease-out;
 }
@@ -353,8 +354,8 @@ html.dark .hand-note {
   bottom: 0;
   left: 50%;
   z-index: 2;
-  width: 86%;
-  height: 75%;
+  width: 92%;
+  height: 80%;
   overflow: hidden;
   border: 1px solid var(--preview-frame-border);
   border-bottom: 0;
@@ -372,6 +373,12 @@ html.dark .hand-note {
 
 .group:hover .para-shot-frame {
   transform: translateX(-50%) translateY(-3px);
+}
+
+@media (max-width: 767px) {
+  .para-preview-box {
+    aspect-ratio: 1.65 / 1;
+  }
 }
 
 .para-view-all-wrap {

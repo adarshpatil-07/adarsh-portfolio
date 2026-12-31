@@ -4,11 +4,6 @@ import { ArrowUpRight, ExternalLink, Globe2, GitBranch, Pin, X } from 'lucide-re
 import { Link } from 'react-router-dom'
 
 import { portfolio, type Project } from '../../data/portfolio'
-import selfHealPreview from '../projects/selfheal-agent.png'
-
-function getProjectImage(project: Project) {
-  return project.id === 'selfheal-agent' ? selfHealPreview : project.image
-}
 
 function GitHubIcon() {
   return (
@@ -70,7 +65,7 @@ function Projects() {
             <div className="dotted-v h-full" />
           </div>
 
-          <div className="grid grid-cols-1 gap-x-10 gap-y-10 pb-8 md:grid-cols-2 md:gap-y-0">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-10 pb-8 md:grid-cols-2 md:gap-y-12">
             {featuredProjects.map((project) => (
               <ProjectCard
                 key={project.id}
@@ -232,10 +227,11 @@ type ProjectCardProps = {
 function ProjectCard({ project, onOpen }: ProjectCardProps) {
   const statusColor =
     project.status === 'Live' ? 'var(--emerald)' : 'var(--accent)'
+  const [imageFailed, setImageFailed] = useState(false)
 
   return (
     <article
-      className="group flex cursor-pointer flex-col rounded-xl focus-ring"
+      className="group flex min-w-0 cursor-pointer flex-col rounded-xl focus-ring"
       tabIndex={0}
       onClick={onOpen}
       onKeyDown={(event) => {
@@ -262,11 +258,12 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
         </div>
 
         <div className="para-shot-frame">
-          {getProjectImage(project) ? (
+          {project.image && !imageFailed ? (
             <img
-              src={getProjectImage(project) as string}
+              src={project.image}
               alt={`${project.title} preview`}
-              className="h-full w-full object-cover object-top"
+              className="h-full w-full object-contain"
+              onError={() => setImageFailed(true)}
             />
           ) : (
             <div className="project-image-fallback">
@@ -297,7 +294,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           {project.tagline}
         </p>
 
-        <div className="mt-3.5 flex items-center justify-between gap-3">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
             {project.stack.slice(0, 4).map((technology) => (
               <span
